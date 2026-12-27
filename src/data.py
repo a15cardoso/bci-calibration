@@ -1,5 +1,8 @@
 """Load the Dreyer2023 motor imagery data, one person at a time."""
 
+from typing import Any
+
+import pandas as pd
 from moabb.datasets import Dreyer2023
 from moabb.paradigms import LeftRightImagery
 
@@ -8,7 +11,10 @@ from moabb.paradigms import LeftRightImagery
 BAD_RUNS = {13: ["5R6online"]}
 
 
-def load_subject(subject_id, channels=None, fmin=8, fmax=30, return_epochs=False):
+# X is typed as Any because it is an array or an Epochs object (see return_epochs).
+def load_subject(
+    subject_id, channels=None, fmin=8, fmax=30, return_epochs=False
+) -> tuple[Any, Any, pd.DataFrame]:
     """Load all left/right hand trials of one person.
 
     Parameters
