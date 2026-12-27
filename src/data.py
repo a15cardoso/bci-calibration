@@ -10,6 +10,13 @@ from moabb.paradigms import LeftRightImagery
 # Subject 13's R6 file is a copy of subject 14's R3 recording, with other labels.
 BAD_RUNS = {13: ["5R6online"]}
 
+# People who should not be used as the test person.
+# Subject 59 (A59 in the paper) has no runs R5 and R6, so only 160 trials.
+NOT_FOR_TEST = [59]
+
+# Everyone who can be the test person
+TEST_SUBJECTS = [s for s in range(1, 88) if s not in NOT_FOR_TEST]
+
 
 # X is typed as Any because it is an array or an Epochs object (see return_epochs).
 def load_subject(
