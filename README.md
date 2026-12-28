@@ -13,7 +13,7 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 
 - [x] Set up the environment
 - [x] Load the data and check shapes, labels, channels and run order
-- [ ] Trial split, channel sets and Euclidean alignment, with tests
+- [x] Trial split, channel sets and Euclidean alignment, with tests
 - [ ] CSP + SVM and Riemannian + logistic regression
 - [ ] EEGNet: pretrain and fine-tune
 - [ ] Results: heatmaps, minimum-needed table, low performers
@@ -35,8 +35,9 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 **Known limitations**
 
 - Runs 1-2 had fake feedback and runs 3-6 had real feedback, so conditions change within the calibration trials.
-- **Subject 59** (A59 in the paper) has no runs 5-6, so they are not used as a test person.
-- **Subject 13** has a wrong run 6 file, a copy of subject 14's run 3. `load_subject` leaves it out. This person then has only 40 trials for testing instead of 80.
+- **Subject 59** (A59 in the paper) has no runs 5-6.
+- **Subject 13** has a wrong run 6 file, a copy of subject 14's run 3, which the code leaves out.
+- Neither of them has the 80 test trials we need, so they are used only as training people. That leaves **85 test people**.
 
 ## Experiment
 
@@ -85,7 +86,9 @@ For models 1 and 2, the plan is to add the calibration trials to the training se
 
 | Folder | Contents |
 |---|---|
-| `src/` | Reusable code. So far: `data.py` (loading) |
+| `src/` | Reusable code: `config.py` (settings), `data.py` (loading, split, channels), `alignment.py` (Euclidean alignment) |
+| `tests/` | Automatic checks of the code |
+| `docs/` | Plain-English notes explaining each step |
 | `notebooks/` | Exploring and checking. So far: `01_look_at_data.ipynb` |
 | `results/` | CSV files: `model, channels, trials, person, accuracy` (empty for now) |
 | `figures/` | Plots for the slides |
@@ -97,7 +100,7 @@ Developed with Python 3.10. From this folder, in Windows PowerShell:
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install moabb==1.5.0 mne==1.12.1 numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.9 ipykernel
+pip install moabb==1.5.0 mne==1.12.1 numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.9 ipykernel pytest
 ```
 
 This is enough for the code so far. The models will also need `scikit-learn`, `pyriemann`, `torch` and `braindecode`.
@@ -110,14 +113,16 @@ To load one person in a new notebook:
 import sys
 sys.path.append("../src")
 
-from data import load_subject
+from data import load_for_models
 
-X, y, meta = load_subject(1)
+X, y, meta = load_for_models(1)   # 27 channels, 8-30 Hz, 128 samples per second
 ```
 
 - `X`: the signals, as (trials, channels, time samples), in recording order
 - `y`: `left_hand` or `right_hand` for each trial
 - `meta`: the person, session and run of each trial
+
+To run the tests: `python -m pytest tests`
 
 ## Reference
 
