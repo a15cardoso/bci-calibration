@@ -10,7 +10,7 @@ A small neural network made for EEG. It learns its own features from the signals
 2. **Spatial filters (2 for each time filter):** learn which channels matter. This is similar to CSP.
 3. **A second, smaller time step** and a final layer that chooses left or right.
 
-With 27 channels it has only 2,178 weights, which is tiny for a neural network.
+With 27 channels it has only 2,050 weights, which is tiny for a neural network.
 
 ## What happens for each test person
 
@@ -50,7 +50,7 @@ Accuracy with 160 trials and 27 channels, trained on 4 people:
 
 The classic models hardly change without the first second in the same 5 people (CSP 60.0 to 59.7%, Riemannian 67.5 to 67.5%). It is not a leak between training and test trials: no trial appears twice, and with shuffled labels EEGNet falls to chance.
 
-**Open decision:** leave out the first second for all three models before the full run.
+**Decision (28 Dec 2026):** all three models use only seconds 1-5 (`WINDOW` in `src/config.py`). New result files have `1-5s` in their name. Files without it used the whole trial.
 
 ## Keep in mind
 

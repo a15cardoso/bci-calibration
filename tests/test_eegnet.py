@@ -7,12 +7,12 @@ import eegnet
 import run_eegnet
 from test_classic import fake_load
 
-QUICK = dict(channel_sets=(9,), trial_counts=(0, 20), pretrain_settings={"epochs": 8})
+QUICK = dict(channel_sets=(9,), trial_counts=(0, 20), pretrain_settings={"epochs": 15})
 
 
 def test_size_and_output():
     model = eegnet.make_eegnet(27)
-    assert sum(p.numel() for p in model.parameters()) == 2178
+    assert sum(p.numel() for p in model.parameters()) == 2050
     assert set(eegnet.predict(model, np.zeros((3, 27, 641)))) <= set(eegnet.CLASSES)
 
 

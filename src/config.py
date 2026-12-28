@@ -6,6 +6,12 @@ from pathlib import Path
 FMIN, FMAX = 8, 30     # band-pass filter, in Hz
 RESAMPLE = 128         # samples per second used for the models (the original is 512)
 
+# Part of each trial used by the models, in seconds after the arrow appears.
+# The first second is left out: it has the brain's reaction to SEEING the arrow, and
+# EEGNet used that instead of the imagined movement (see docs/05_eegnet.md).
+WINDOW = (1, 5)
+WINDOW_NAME = f"{WINDOW[0]}-{WINDOW[1]}s"      # goes into the names of the result files
+
 # --- People ---
 SUBJECTS = list(range(1, 88))
 

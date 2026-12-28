@@ -21,8 +21,10 @@ if not hasattr(moabb.datasets, "BNCI2014001"):
     moabb.datasets.BNCI2014001 = moabb.datasets.BNCI2014_001
 from braindecode.models import EEGNet  # noqa: E402
 
+from config import RESAMPLE, WINDOW  # noqa: E402
+
 CLASSES = np.array(["left_hand", "right_hand"])
-N_TIMES = 640                # 5 s at 128 samples per second
+N_TIMES = (WINDOW[1] - WINDOW[0]) * RESAMPLE      # 4 s at 128 samples per second = 512
 
 PRETRAIN = {"epochs": 30, "learning_rate": 1e-3, "batch_size": 64}
 FINE_TUNE = {"epochs": 30, "learning_rate": 5e-4, "batch_size": 16}

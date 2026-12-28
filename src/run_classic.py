@@ -18,7 +18,7 @@ import pandas as pd
 
 from alignment import align_test_person, align_training_person
 from cache import load_cached
-from config import CHANNEL_SETS, RESULTS, SUBJECTS, TEST_SUBJECTS, TRIAL_COUNTS
+from config import CHANNEL_SETS, RESULTS, SUBJECTS, TEST_SUBJECTS, TRIAL_COUNTS, WINDOW_NAME
 from data import first_trials, pick_channels, split_trials
 from models import CLASSIC_MODELS
 
@@ -101,7 +101,8 @@ def main():
 
     # Quick checks get their own file, because they train on fewer people
     full = len(subjects) == len(SUBJECTS)
-    path = RESULTS / ("classic.csv" if full else f"check_classic_{len(subjects)}people.csv")
+    path = RESULTS / (f"classic_{WINDOW_NAME}.csv" if full
+                      else f"check_classic_{len(subjects)}people_{WINDOW_NAME}.csv")
     results = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLUMNS)
     done = set(results["person"])
     todo = [p for p in subjects if p in TEST_SUBJECTS and p not in done and p not in args.skip]

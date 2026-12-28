@@ -6,11 +6,14 @@ import numpy as np
 import pandas as pd
 
 from config import CACHE
-from data import load_for_models
+from data import crop_window, load_for_models
 
 
 def load_cached(subject_id):
-    """Same result as load_for_models, but read from the cache folder when possible."""
+    """Load one person for the experiments: seconds 1-5 of each trial (WINDOW in config.py).
+
+    The cache folder keeps the whole trials, so changing WINDOW needs no new download.
+    """
     signals = CACHE / f"sub-{subject_id:02d}_X.npy"
     info = CACHE / f"sub-{subject_id:02d}_info.csv"
 
@@ -25,4 +28,4 @@ def load_cached(subject_id):
 
     meta = pd.read_csv(info, dtype={"session": str})
     y = meta.pop("label").to_numpy(dtype=str)
-    return np.load(signals), y, meta
+    return crop_window(np.load(signals)), y, meta

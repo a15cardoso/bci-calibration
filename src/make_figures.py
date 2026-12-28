@@ -2,8 +2,11 @@
 
 From the bci-calibration folder:
 
-    python src/make_figures.py                                   # results/classic.csv
-    python src/make_figures.py results/check_classic_5people.csv # another file
+    python src/make_figures.py                       # the newest classic results
+    python src/make_figures.py results/classic.csv   # the first results (seconds 0-5)
+
+Each results file gets its own folder in figures/ and results/. Only classic.csv, the
+first one, has its plots directly in figures/ and its tables in results/tables/.
 
 It can be run while the experiment is still going: it uses the people finished
 so far, and writes how many there are on every plot. It only reads accuracies
@@ -22,7 +25,7 @@ from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.ticker import MaxNLocator
 from scipy import stats
 
-from config import CHANNEL_SETS, N_TEST, PROJECT, RESULTS, TEST_SUBJECTS, TRIAL_COUNTS
+from config import CHANNEL_SETS, N_TEST, PROJECT, RESULTS, TEST_SUBJECTS, TRIAL_COUNTS, WINDOW_NAME
 
 FULL_TRIALS, FULL_CHANNELS = max(TRIAL_COUNTS), max(CHANNEL_SETS)
 CLOSE_ENOUGH = 3      # "minimum needed": within 3 points of the full setup
@@ -171,7 +174,7 @@ def low_performers(df, full, models):
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else RESULTS / "classic.csv"
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else RESULTS / f"classic_{WINDOW_NAME}.csv"
     df = pd.read_csv(path)
     df["accuracy"] *= 100
     models = [m for m in NAMES if m in set(df.model)]
@@ -182,13 +185,15 @@ def main():
     assert len(df) == n_people * cells, "Some results are missing or repeated"
     assert not df.duplicated(["model", "channels", "trials", "person"]).any()
 
-    # Quick checks go to a separate folder, so they never replace the real plots
+    # Each file has its own folder, so new plots never replace older ones
     is_check = path.stem.startswith("check")
-    figures = PROJECT / "figures" / (path.stem if is_check else "")
-    tables = RESULTS / (path.stem if is_check else "tables")
+    is_first = path.stem == "classic"
+    figures = PROJECT / "figures" / ("" if is_first else path.stem)
+    tables = RESULTS / ("tables" if is_first else path.stem)
     figures.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
-    note = f"{n_people} people"
+    window = WINDOW_NAME if path.stem.endswith(WINDOW_NAME) else "0-5s"
+    note = f"seconds {window[:-1]}, {n_people} people"
     if is_check:
         note += " (code check only)"
     elif n_people < len(TEST_SUBJECTS):

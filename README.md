@@ -14,8 +14,8 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 - [x] Set up the environment
 - [x] Load the data and check shapes, labels, channels and run order
 - [x] Trial split, channel sets and Euclidean alignment, with tests
-- [x] CSP + SVM and Riemannian + logistic regression, for all 84 test people
-- [ ] EEGNet: pretrain and fine-tune (code works on 5 people, but it reads the reaction to the arrow: see `docs/05_eegnet.md`)
+- [ ] CSP + SVM and Riemannian + logistic regression (done for all 84 test people with seconds 0-5, to be repeated with seconds 1-5)
+- [ ] EEGNet: pretrain and fine-tune (code tested on 5 people, settings and full run still to do)
 - [ ] Results: heatmaps, minimum-needed table, low performers (done for the two classic models)
 - [ ] Second question: predict low performers
 
@@ -73,6 +73,8 @@ This gives 54 combinations per test person. Models are retrained for each channe
 
 For models 1 and 2, the plan is to add the calibration trials to the training set and refit.
 
+**Time window:** all models use seconds 1-5 after the arrow appears. The first second is left out because EEGNet used the brain's reaction to seeing the arrow, instead of the imagined movement (see `docs/05_eegnet.md`).
+
 **Euclidean alignment** makes people's signals more comparable before training. Each training person is aligned using all their trials. The test person's alignment uses only their calibration trials. With 0 calibration trials, nobody is aligned.
 
 **How we judge the results**
@@ -91,7 +93,7 @@ For models 1 and 2, the plan is to add the calibration trials to the training se
 | `tests/` | Automatic checks of the code |
 | `docs/` | Plain-English notes explaining each step |
 | `notebooks/` | Exploring and checking. So far: `01_look_at_data.ipynb` |
-| `results/` | CSV files: `model, channels, trials, person, accuracy`. `classic.csv` has the two classic models; `tables/` has the summary tables; files starting with `check` are only code checks |
+| `results/` | CSV files: `model, channels, trials, person, accuracy`. `1-5s` in a name means seconds 1-5. `classic.csv` is the first full run of the classic models, with seconds 0-5, and `tables/` has its summary tables; files starting with `check` are only code checks |
 | `figures/` | Plots for the slides |
 
 ## How to run
@@ -117,7 +119,7 @@ from data import load_for_models
 X, y, meta = load_for_models(1)   # 27 channels, 8-30 Hz, 128 samples per second
 ```
 
-- `X`: the signals, as (trials, channels, time samples), in recording order
+- `X`: the signals, as (trials, channels, time samples), in recording order. These are whole trials (0-5 s); use `crop_window(X)` to get seconds 1-5
 - `y`: `left_hand` or `right_hand` for each trial
 - `meta`: the person, session and run of each trial
 

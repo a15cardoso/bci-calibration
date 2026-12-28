@@ -3,6 +3,7 @@ import numpy as np
 import pytest
 
 from alignment import align_test_person
+from cache import load_cached
 from config import CH9, CH16, CH27, SUBJECTS, TEST_SUBJECTS, TRIAL_COUNTS
 from data import first_trials, load_for_models, load_subject, pick_channels, split_trials
 
@@ -24,6 +25,15 @@ def test_shape_and_type(person):
     assert X.shape[:2] == (240, 27) and X.shape[2] in (640, 641)   # 5 s at 128 Hz
     assert X.dtype == np.float32 and np.isfinite(X).all()
     assert len(y) == len(meta) == 240
+
+
+def test_window(person):
+    """The experiments must get seconds 1-5, without the reaction to the arrow."""
+    number, X, y, _ = person
+    X_window, y_window, _ = load_cached(number)
+    assert X_window.shape == (240, 27, 512)
+    np.testing.assert_array_equal(X_window, X[..., 128:640])
+    np.testing.assert_array_equal(y_window, y)
 
 
 def test_split(person):

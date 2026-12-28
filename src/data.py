@@ -16,7 +16,8 @@ from moabb.datasets import Dreyer2023
 from moabb.paradigms import LeftRightImagery
 
 from config import (BAD_RUNS, CALIBRATION_RUNS, CH27, CHANNEL_SETS, FMAX, FMIN,
-                    N_CALIBRATION_POOL, N_TEST, RESAMPLE, TEST_RUNS, TRIAL_COUNTS)
+                    N_CALIBRATION_POOL, N_TEST, RESAMPLE, TEST_RUNS, TRIAL_COUNTS,
+                    WINDOW)
 from config import TEST_SUBJECTS  # noqa: F401  (so "from data import TEST_SUBJECTS" works)
 
 
@@ -63,6 +64,17 @@ def load_for_models(subject_id) -> tuple[np.ndarray, np.ndarray, pd.DataFrame]:
     """
     X, y, meta = load_subject(subject_id, channels=CH27, resample=RESAMPLE)
     return X.astype(np.float32), y, meta
+
+
+def crop_window(X):
+    """Keep only the part of each trial set by WINDOW in config.py (seconds 1 to 5).
+
+    X must be a whole trial, starting when the arrow appears (from load_for_models).
+    """
+    start, end = (int(seconds * RESAMPLE) for seconds in WINDOW)
+    if X.shape[-1] < end:
+        raise ValueError(f"Expected at least {end} time samples, got {X.shape[-1]}")
+    return X[..., start:end]
 
 
 def pick_channels(X, n_channels):
