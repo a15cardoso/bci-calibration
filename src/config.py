@@ -1,5 +1,7 @@
 """All project settings in one place. Change them here, not in the other files."""
 
+from pathlib import Path
+
 # --- Signal ---
 FMIN, FMAX = 8, 30     # band-pass filter, in Hz
 RESAMPLE = 128         # samples per second used for the models (the original is 512)
@@ -29,3 +31,9 @@ CH9 = ["FC3", "FCz", "FC4", "C3", "Cz", "C4", "CP3", "CPz", "CP4"]
 CH16 = CH9 + ["FC1", "FC2", "C1", "C2", "CP1", "CP2", "Pz"]
 CH27 = CH16 + ["Fz", "F3", "F4", "FC5", "FC6", "C5", "C6", "CP5", "CP6", "P3", "P4"]
 CHANNEL_SETS = {9: CH9, 16: CH16, 27: CH27}
+
+# --- Folders ---
+PROJECT = Path(__file__).resolve().parents[1]
+RESULTS = PROJECT / "results"
+# The folder name has the signal settings, so changing them never mixes old and new data
+CACHE = PROJECT / "cache" / f"{FMIN}-{FMAX}Hz_{RESAMPLE}Hz"
