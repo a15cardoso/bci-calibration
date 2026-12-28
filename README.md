@@ -14,7 +14,7 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 - [x] Set up the environment
 - [x] Load the data and check shapes, labels, channels and run order
 - [x] Trial split, channel sets and Euclidean alignment, with tests
-- [ ] CSP + SVM and Riemannian + logistic regression
+- [ ] CSP + SVM and Riemannian + logistic regression (code tested on 5 people, full run still to do)
 - [ ] EEGNet: pretrain and fine-tune
 - [ ] Results: heatmaps, minimum-needed table, low performers
 - [ ] Second question: predict low performers
@@ -86,11 +86,11 @@ For models 1 and 2, the plan is to add the calibration trials to the training se
 
 | Folder | Contents |
 |---|---|
-| `src/` | Reusable code: `config.py` (settings), `data.py` (loading, split, channels), `alignment.py` (Euclidean alignment) |
+| `src/` | Reusable code: `config.py` (settings), `data.py` (loading, split, channels), `alignment.py` (Euclidean alignment), `cache.py` (saved signals), `models.py` (classic models), `run_classic.py` (the experiment) |
 | `tests/` | Automatic checks of the code |
 | `docs/` | Plain-English notes explaining each step |
 | `notebooks/` | Exploring and checking. So far: `01_look_at_data.ipynb` |
-| `results/` | CSV files: `model, channels, trials, person, accuracy` (empty for now) |
+| `results/` | CSV files: `model, channels, trials, person, accuracy` (only a 5-person check so far) |
 | `figures/` | Plots for the slides |
 
 ## How to run
@@ -100,10 +100,10 @@ Developed with Python 3.10. From this folder, in Windows PowerShell:
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install moabb==1.5.0 mne==1.12.1 numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.9 ipykernel pytest
+pip install moabb==1.5.0 mne==1.12.1 numpy==2.2.6 pandas==2.3.3 matplotlib==3.10.9 scikit-learn==1.7.2 pyriemann==0.12 ipykernel pytest
 ```
 
-This is enough for the code so far. The models will also need `scikit-learn`, `pyriemann`, `torch` and `braindecode`.
+This is enough for the code so far. EEGNet will also need `torch` and `braindecode`.
 
 Open `notebooks/01_look_at_data.ipynb` in VS Code, choose the `.venv` kernel and run all cells. The data is not in this repository: each person is downloaded to `mne_data` in your home folder the first time you load them (about 150 MB each).
 
@@ -123,6 +123,13 @@ X, y, meta = load_for_models(1)   # 27 channels, 8-30 Hz, 128 samples per second
 - `meta`: the person, session and run of each trial
 
 To run the tests: `python -m pytest tests`
+
+To run the experiment with the two classic models:
+
+```powershell
+python src/run_classic.py --people 5    # quick check, about 1 minute
+python src/run_classic.py               # everyone, overnight
+```
 
 ## Reference
 
