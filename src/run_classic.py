@@ -94,15 +94,20 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--people", type=int, default=len(SUBJECTS),
                         help="use only the first people, for a quick check")
-    subjects = SUBJECTS[:parser.parse_args().people]
+    parser.add_argument("--skip", type=int, nargs="*", default=[],
+                        help="people not to test for now (they are still training people)")
+    args = parser.parse_args()
+    subjects = SUBJECTS[:args.people]
 
     # Quick checks get their own file, because they train on fewer people
     full = len(subjects) == len(SUBJECTS)
     path = RESULTS / ("classic.csv" if full else f"check_classic_{len(subjects)}people.csv")
     results = pd.read_csv(path) if path.exists() else pd.DataFrame(columns=COLUMNS)
     done = set(results["person"])
-    todo = [p for p in subjects if p in TEST_SUBJECTS and p not in done]
+    todo = [p for p in subjects if p in TEST_SUBJECTS and p not in done and p not in args.skip]
     print(f"{len(done)} people done, {len(todo)} to do. Results: {path}")
+    if args.skip:
+        print(f"Skipped as test people for now: {args.skip}")
     if not todo:
         return
 
