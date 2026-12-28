@@ -14,9 +14,9 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 - [x] Set up the environment
 - [x] Load the data and check shapes, labels, channels and run order
 - [x] Trial split, channel sets and Euclidean alignment, with tests
-- [ ] CSP + SVM and Riemannian + logistic regression (code tested on 5 people, full run still to do)
+- [x] CSP + SVM and Riemannian + logistic regression, for all 84 test people
 - [ ] EEGNet: pretrain and fine-tune
-- [ ] Results: heatmaps, minimum-needed table, low performers
+- [ ] Results: heatmaps, minimum-needed table, low performers (done for the two classic models)
 - [ ] Second question: predict low performers
 
 ## Data
@@ -37,7 +37,8 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 - Runs 1-2 had fake feedback and runs 3-6 had real feedback, so conditions change within the calibration trials.
 - **Subject 59** (A59 in the paper) has no runs 5-6.
 - **Subject 13** has a wrong run 6 file, a copy of subject 14's run 3, which the code leaves out.
-- Neither of them has the 80 test trials we need, so they are used only as training people. That leaves **85 test people**.
+- **Subject 40** has only 32 trials in run 3, because the recording was cut short.
+- A test person needs all 160 calibration and 80 test trials. These three don't have them, so they are used only as training people. That leaves **84 test people**.
 
 ## Experiment
 
@@ -86,11 +87,11 @@ For models 1 and 2, the plan is to add the calibration trials to the training se
 
 | Folder | Contents |
 |---|---|
-| `src/` | Reusable code: `config.py` (settings), `data.py` (loading, split, channels), `alignment.py` (Euclidean alignment), `cache.py` (saved signals), `models.py` (classic models), `run_classic.py` (the experiment) |
+| `src/` | Reusable code: `config.py` (settings), `data.py` (loading, split, channels), `alignment.py` (Euclidean alignment), `cache.py` (saved signals), `models.py` (classic models), `run_classic.py` (the experiment), `make_figures.py` (plots and tables) |
 | `tests/` | Automatic checks of the code |
 | `docs/` | Plain-English notes explaining each step |
 | `notebooks/` | Exploring and checking. So far: `01_look_at_data.ipynb` |
-| `results/` | CSV files: `model, channels, trials, person, accuracy` (only a 5-person check so far) |
+| `results/` | CSV files: `model, channels, trials, person, accuracy`. `classic.csv` has the two classic models; `tables/` has the summary tables; files starting with `check` are only code checks |
 | `figures/` | Plots for the slides |
 
 ## How to run
@@ -128,7 +129,8 @@ To run the experiment with the two classic models:
 
 ```powershell
 python src/run_classic.py --people 5    # quick check, about 1 minute
-python src/run_classic.py               # everyone, overnight
+python src/run_classic.py               # everyone, about 7 hours
+python src/make_figures.py              # plots and tables from the results
 ```
 
 ## Reference

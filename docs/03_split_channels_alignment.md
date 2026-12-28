@@ -9,7 +9,7 @@ We pretend the test person is a new user. In real life, you calibrate first and 
 - **First 160 trials (runs 1-4):** the calibration pool. For N = 20, the model sees only the first 20.
 - **Last 80 trials (runs 5-6):** the test set. The model never sees them before the final accuracy is measured.
 
-Subjects 13 and 59 don't have both runs 5 and 6, so they can't be test people. That leaves 85. They can still be training people.
+A test person needs all 160 + 80 trials. Subjects 13 (no valid run 6), 40 (run 3 was cut short, 8 trials missing) and 59 (no runs 5-6) don't have them, so they can't be test people. That leaves 84. They can still be training people.
 
 ## 2. Channel sets
 

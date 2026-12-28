@@ -13,10 +13,11 @@ SUBJECTS = list(range(1, 88))
 # Subject 13's R6 file is a copy of subject 14's R3 recording, with other labels.
 BAD_RUNS = {13: ["5R6online"]}
 
-# People who cannot be the test person, because they do not have both runs 5 and 6.
-# 59 (A59 in the paper) has neither; 13 has no valid run 6 (see BAD_RUNS).
+# People who cannot be the test person, because they do not have all 160 + 80 trials.
+# 13 has no valid run 6 (see BAD_RUNS); 40 has only 32 trials in run 3 (the recording
+# was cut short); 59 (A59 in the paper) has no runs 5 and 6.
 # They can still be used as training people.
-NOT_FOR_TEST = [13, 59]
+NOT_FOR_TEST = [13, 40, 59]
 TEST_SUBJECTS = [s for s in SUBJECTS if s not in NOT_FOR_TEST]
 
 # --- Split of the test person's trials ---

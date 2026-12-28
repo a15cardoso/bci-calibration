@@ -15,8 +15,8 @@ def person(request):
 def test_settings():
     assert (len(CH9), len(CH16), len(CH27)) == (9, 16, 27)
     assert set(CH9) < set(CH16) < set(CH27) and len(set(CH27)) == 27
-    assert len(TEST_SUBJECTS) == 85
-    assert set(SUBJECTS) - set(TEST_SUBJECTS) == {13, 59}
+    assert len(TEST_SUBJECTS) == 84
+    assert set(SUBJECTS) - set(TEST_SUBJECTS) == {13, 40, 59}
 
 
 def test_shape_and_type(person):
