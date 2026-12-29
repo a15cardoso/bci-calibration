@@ -93,7 +93,7 @@ For models 1 and 2, the plan is to add the calibration trials to the training se
 | `tests/` | Automatic checks of the code |
 | `docs/` | Plain-English notes explaining each step |
 | `notebooks/` | Exploring and checking. So far: `01_look_at_data.ipynb` |
-| `results/` | CSV files: `model, channels, trials, person, accuracy`. `1-5s` in a name means seconds 1-5. `classic.csv` is the first full run of the classic models, with seconds 0-5, and `tables/` has its summary tables; files starting with `check` are only code checks |
+| `results/` | CSV files: `model, channels, trials, person, accuracy`. `1-5s` in a name means seconds 1-5. `previous/` has the results from before the rerun from zero: there, `classic.csv` is the first full run of the classic models, with seconds 0-5, and `tables/` has its summary tables; files starting with `check` are only code checks |
 | `figures/` | Plots for the slides |
 
 ## How to run

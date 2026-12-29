@@ -37,7 +37,7 @@ The classic models add the N trials to about 20,000 others. EEGNet trains on the
 
 ## Warning: EEGNet reads the reaction to the arrow
 
-In the 5-person check (`results/check_eegnet_5people.csv`), EEGNet reached 90% with 160 trials and 27 channels. The classic models reached 60-68%. This is **not** a real advantage and must not be reported as one.
+In the 5-person check (`results/previous/check_eegnet_5people.csv`), EEGNet reached 90% with 160 trials and 27 channels. The classic models reached 60-68%. This is **not** a real advantage and must not be reported as one.
 
 Our trials start exactly when the arrow appears. EEGNet can see the *shape* of the signal, so it learns the brain's reaction to seeing a left or right arrow. This probably includes a visual response, because it is strongest at the back electrodes P3 and P4.
 

@@ -2,11 +2,12 @@
 
 From the bci-calibration folder:
 
-    python src/make_figures.py                       # the newest classic results
-    python src/make_figures.py results/classic.csv   # the first results (seconds 0-5)
+    python src/make_figures.py                                # the newest classic results
+    python src/make_figures.py results/previous/classic.csv   # the first results (seconds 0-5)
 
 Each results file gets its own folder in figures/ and results/. Only classic.csv, the
-first one, has its plots directly in figures/ and its tables in results/tables/.
+first one, has its plots directly in figures/ and its tables in results/tables/
+(the tables made before the rerun are in results/previous/tables/).
 
 It can be run while the experiment is still going: it uses the people finished
 so far, and writes how many there are on every plot. It only reads accuracies
