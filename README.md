@@ -14,8 +14,8 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 - [x] Set up the environment
 - [x] Load the data and check shapes, labels, channels and run order
 - [x] Trial split, channel sets and Euclidean alignment, with tests
-- [ ] CSP + SVM and Riemannian + logistic regression (done for all 84 test people with seconds 0-5, to be repeated with seconds 1-5)
-- [ ] EEGNet: pretrain and fine-tune (code tested on 5 people, settings and full run still to do)
+- [x] CSP + SVM and Riemannian + logistic regression (all 84 test people, seconds 1-5)
+- [ ] EEGNet: pretrain and fine-tune (settings chosen with subjects 13, 40 and 59; full run on Google Colab still to do)
 - [ ] Results: heatmaps, minimum-needed table, low performers (done for the two classic models)
 - [ ] Second question: predict low performers
 
@@ -89,11 +89,11 @@ For models 1 and 2, the plan is to add the calibration trials to the training se
 
 | Folder | Contents |
 |---|---|
-| `src/` | Reusable code: `config.py` (settings), `data.py` (loading, split, channels), `alignment.py` (Euclidean alignment), `cache.py` (saved signals), `models.py` (classic models), `run_classic.py` (the experiment), `eegnet.py` and `run_eegnet.py` (the same for EEGNet), `make_figures.py` (plots and tables) |
+| `src/` | Reusable code: `config.py` (settings), `data.py` (loading, split, channels), `alignment.py` (Euclidean alignment), `cache.py` (saved signals), `models.py` (classic models), `run_classic.py` (the experiment), `eegnet.py` and `run_eegnet.py` (the same for EEGNet), `eegnet_layers.py` (chooses the EEGNet settings and compares fine-tuning all layers, only the last or only the first), `make_figures.py` (plots and tables) |
 | `tests/` | Automatic checks of the code |
 | `docs/` | Plain-English notes explaining each step |
-| `notebooks/` | Exploring and checking. So far: `01_look_at_data.ipynb` |
-| `results/` | CSV files: `model, channels, trials, person, accuracy`. `1-5s` in a name means seconds 1-5. `previous/` has the results from before the rerun from zero: there, `classic.csv` is the first full run of the classic models, with seconds 0-5, and `tables/` has its summary tables; files starting with `check` are only code checks |
+| `notebooks/` | `01_look_at_data.ipynb` (exploring), `02_eegnet_colab.ipynb` (EEGNet check on Google Colab) and `03_eegnet_layers_colab.ipynb` (EEGNet settings and full run on Colab) |
+| `results/` | CSV files: `model, channels, trials, person, accuracy`. `1-5s` in a name means seconds 1-5. `classic_1-5s.csv` is the full run of the classic models, and the folder `classic_1-5s/` has its summary tables. `previous/` has the results from before the rerun from zero: there, `classic.csv` is the first full run of the classic models, with seconds 0-5, and `tables/` has its summary tables; files starting with `check` are only code checks |
 | `figures/` | Plots for the slides |
 
 ## How to run
@@ -131,6 +131,8 @@ To run the experiment:
 python src/run_classic.py --people 5    # quick check, about 1 minute
 python src/run_classic.py               # everyone, about 7 hours
 python src/run_eegnet.py --people 5 --workers 4   # quick check of EEGNet
+python src/eegnet_layers.py tune        # choose the EEGNet settings (needs a GPU)
+python src/eegnet_layers.py run         # EEGNet, everyone (needs a GPU, about 10 hours)
 python src/make_figures.py              # plots and tables from the results
 ```
 

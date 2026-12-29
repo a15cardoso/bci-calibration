@@ -4,6 +4,7 @@ From the bci-calibration folder:
 
     python src/make_figures.py                                # the newest classic results
     python src/make_figures.py results/previous/classic.csv   # the first results (seconds 0-5)
+    python src/make_figures.py results/eegnet_layers_1-5s.csv # EEGNet, after its full run
 
 Each results file gets its own folder in figures/ and results/. Only classic.csv, the
 first one, has its plots directly in figures/ and its tables in results/tables/
@@ -33,8 +34,11 @@ CLOSE_ENOUGH = 3      # "minimum needed": within 3 points of the full setup
 LOW = 70              # low performer: below 70% with the full setup
 CHANCE_LIMIT = 60     # 48 of 80 correct: above chance at p < .05
 
-NAMES = {"csp_svm": "CSP + SVM", "riemann_lr": "Riemannian + LR", "eegnet": "EEGNet"}
-COLORS = {"csp_svm": "#257de0", "riemann_lr": "#f47230", "eegnet": "#00b894"}
+# The three EEGNet versions differ in the layers that are fine-tuned (see eegnet_layers.py)
+NAMES = {"csp_svm": "CSP + SVM", "riemann_lr": "Riemannian + LR", "eegnet": "EEGNet, all layers",
+         "eegnet_last": "EEGNet, last layer", "eegnet_first": "EEGNet, first layer"}
+COLORS = {"csp_svm": "#257de0", "riemann_lr": "#f47230", "eegnet": "#00b894",
+          "eegnet_last": "#6c3fc5", "eegnet_first": "#d6457f"}
 BLUES = LinearSegmentedColormap.from_list("blues", ["#cce3fd", "#6aabf1", "#257de0", "#0e3d7e"])
 INK, GRAY = "#191919", "#666666"
 
@@ -80,7 +84,10 @@ def plot_lines(df, models, note, folder):
         ax.set_title(f"{channels} channels")
         ax.set_xlabel("Calibration trials")
     axes[0].set_ylabel("Accuracy (%)")
-    axes[0].legend(frameon=False, loc="upper left")
+    if len(models) <= 2:
+        axes[0].legend(frameon=False, loc="upper left")
+    else:                                   # a longer legend goes in the space above chance
+        axes[0].legend(frameon=False, loc="center left", bbox_to_anchor=(0, 0.22))
     fig.suptitle(f"Accuracy and calibration size (mean, 95% CI) - {note}", x=0.01, ha="left")
     fig.savefig(folder / "03_accuracy_by_trials.png")
     plt.close(fig)
