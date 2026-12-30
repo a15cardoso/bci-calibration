@@ -1,0 +1,4 @@
+model,people,low performers,low (%),above chance,low: 0 trials,low: 160 trials,others: 0 trials,others: 160 trials
+CSP + SVM,84,47,56.0,53,52.6,56.0,71.4,85.0
+Riemannian + LR,84,44,52.4,52,53.8,54.6,79.6,83.7
+"EEGNet, all layers",84,33,39.3,69,53.8,59.5,74.0,86.1

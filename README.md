@@ -16,7 +16,7 @@ A brain-computer interface (BCI) can detect from brain signals (EEG) whether a p
 - [x] Trial split, channel sets and Euclidean alignment, with tests
 - [x] CSP + SVM and Riemannian + logistic regression (all 84 test people, seconds 1-5)
 - [x] EEGNet: pretrain and fine-tune (all 84 test people, seconds 1-5, on Google Colab; settings chosen with subjects 13, 40 and 59)
-- [ ] Results: heatmaps, minimum-needed table, low performers (done for the two classic models)
+- [x] Results: heatmaps, minimum-needed table, low performers (all three models, in `figures/all_models_1-5s/` and `results/all_models_1-5s/`)
 - [ ] Second question: predict low performers
 
 ## Data

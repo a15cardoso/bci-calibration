@@ -4,7 +4,10 @@ From the bci-calibration folder:
 
     python src/make_figures.py                                # the newest classic results
     python src/make_figures.py results/previous/classic.csv   # the first results (seconds 0-5)
-    python src/make_figures.py results/eegnet_layers_1-5s.csv # EEGNet, after its full run
+    python src/make_figures.py results/eegnet_layers_1-5s.csv # the three EEGNet versions
+    python src/make_figures.py results/classic_1-5s.csv results/eegnet_layers_1-5s.csv
+
+The last one puts the three types of model together (EEGNet with all layers), in all_models_1-5s/.
 
 Each results file gets its own folder in figures/ and results/. Only classic.csv, the
 first one, has its plots directly in figures/ and its tables in results/tables/
@@ -16,6 +19,7 @@ and does not train anything.
 """
 
 import sys
+from itertools import combinations
 from pathlib import Path
 
 import matplotlib
@@ -39,6 +43,7 @@ NAMES = {"csp_svm": "CSP + SVM", "riemann_lr": "Riemannian + LR", "eegnet": "EEG
          "eegnet_last": "EEGNet, last layer", "eegnet_first": "EEGNet, first layer"}
 COLORS = {"csp_svm": "#257de0", "riemann_lr": "#f47230", "eegnet": "#00b894",
           "eegnet_last": "#6c3fc5", "eegnet_first": "#d6457f"}
+MAIN_MODELS = ["csp_svm", "riemann_lr", "eegnet"]      # shown when several files are given
 BLUES = LinearSegmentedColormap.from_list("blues", ["#cce3fd", "#6aabf1", "#257de0", "#0e3d7e"])
 INK, GRAY = "#191919", "#666666"
 
@@ -182,8 +187,16 @@ def low_performers(df, full, models):
 
 
 def main():
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else RESULTS / f"classic_{WINDOW_NAME}.csv"
-    df = pd.read_csv(path)
+    paths = [Path(p) for p in sys.argv[1:]] or [RESULTS / f"classic_{WINDOW_NAME}.csv"]
+    path = paths[0]
+    df = pd.concat([pd.read_csv(p) for p in paths], ignore_index=True)
+    if len(paths) > 1:                     # several files: compare the three types of model
+        assert all(p.stem.endswith(WINDOW_NAME) and not p.stem.startswith("check") for p in paths), \
+            f"Only full runs with seconds {WINDOW_NAME} can be compared"
+        df = df[df.model.isin(MAIN_MODELS)].copy()
+        path = RESULTS / f"all_models_{WINDOW_NAME}.csv"      # only gives the name of the folders
+        people = df.groupby("model").person.agg(frozenset)
+        assert people.nunique() == 1, "The models were not tested on the same people"
     df["accuracy"] *= 100
     models = [m for m in NAMES if m in set(df.model)]
 
@@ -221,11 +234,11 @@ def main():
     print("\nMinimum needed\n" + needed.T.to_string(header=False))
     print("\nLow performers\n" + low.T.to_string(header=False))
     if len(models) > 1:
-        a, b = models[:2]
-        mean, half = mean_and_ci(full[b] - full[a])
-        both = ((full[a] < LOW) & (full[b] < LOW)).sum()
-        print(f"\n{NAMES[b]} minus {NAMES[a]}, full setup: {mean:+.1f} points (95% CI +/- {half:.1f})")
-        print(f"Low performers with both models: {both}")
+        print()
+        for a, b in combinations(models, 2):
+            mean, half = mean_and_ci(full[b] - full[a])
+            print(f"{NAMES[b]} minus {NAMES[a]}, full setup: {mean:+.1f} points (95% CI +/- {half:.1f})")
+        print(f"Low performers with all {len(models)} models: {(full[models] < LOW).all(axis=1).sum()}")
     print("\nGain from 160 instead of 0 trials, 27 channels, and 0 -> 10 trials:")
     for m in models:
         wide = df[(df.model == m) & (df.channels == 27)].pivot(index="person", columns="trials", values="accuracy")

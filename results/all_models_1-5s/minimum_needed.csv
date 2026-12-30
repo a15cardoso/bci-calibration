@@ -1,0 +1,4 @@
+model,full setup (%),minimum trials,minimum channels,accuracy there (%),trials needed with 9 ch,trials needed with 16 ch,trials needed with 27 ch
+CSP + SVM,68.7,10,16,66.1,40,10,10
+Riemannian + LR,68.5,0,16,65.5,20,0,0
+"EEGNet, all layers",75.6,80,27,73.2,160,160,80
