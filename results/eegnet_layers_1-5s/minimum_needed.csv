@@ -1,0 +1,4 @@
+model,full setup (%),minimum trials,minimum channels,accuracy there (%),trials needed with 9 ch,trials needed with 16 ch,trials needed with 27 ch
+"EEGNet, all layers",75.6,80,27,73.2,160,160,80
+"EEGNet, last layer",71.8,10,16,70.1,160,10,10
+"EEGNet, first layer",73.5,20,27,70.6,160,40,20

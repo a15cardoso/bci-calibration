@@ -1,0 +1,24 @@
+{
+  "pretrain": {
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "batch_size": 64
+  },
+  "fine_tune": {
+    "eegnet": {
+      "epochs": 30,
+      "learning_rate": 0.0005,
+      "batch_size": 16
+    },
+    "eegnet_last": {
+      "epochs": 30,
+      "learning_rate": 0.0005,
+      "batch_size": 16
+    },
+    "eegnet_first": {
+      "epochs": 30,
+      "learning_rate": 0.0005,
+      "batch_size": 16
+    }
+  }
+}
